@@ -1,9 +1,10 @@
-/*
- * Group: <GROUP_NO>
- * Members: <NAME_1>, <NAME_2>, <NAME_3>, <NAME_4>
- * Date: 2026-12-03
- * Purpose: Header file for MiniFAT file system (constants, structs, error codes, API).
- */
+// OS Assignment: A Shared File System
+// Group: 4
+// Date: 03/12/2026
+// File purpose: Header file for the MiniFAT file system implementation, 
+//               defining constants, data structures, and function prototypes 
+//               for mounting, unmounting, creating, opening, closing, deleting, 
+//               listing, reading, and writing files.
 
 #ifndef MINIFAT_H
 #define MINIFAT_H

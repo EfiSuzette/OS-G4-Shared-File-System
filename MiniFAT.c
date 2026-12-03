@@ -1,9 +1,7 @@
-/*
- * Group: 4
- * Members: Efi, Cheryl, Raghd, Liya
- * Date: 2026-12-03
- * Purpose: MiniFAT file system implementation on top of LibDisk.
- */
+// OS Assignment: A Shared File System
+// Group: 4
+// Date: 03/12/2026
+// File purpose: Implementation of the MiniFAT file system API (mount, unmount, create, open, close, delete, list, read, write).
 
 #include "MiniFAT.h"
 #include <stdio.h>
