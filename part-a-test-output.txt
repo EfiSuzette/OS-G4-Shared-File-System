@@ -1,0 +1,23 @@
+./part-a-test
+
+First-fit allocation results
+File     Size (bytes)    Fragments
+f1             1536            1
+g1             3584            2
+f3             1024            1
+g2             2048            1
+f5             2048            1
+f7             2560            1
+f8             1024            1
+
+Next-fit allocation results
+File     Size (bytes)    Fragments
+f1             1536            1
+g1             3584            1
+f3             1024            1
+g2             2048            1
+f5             2048            1
+f7             2560            1
+f8             1024            1
+
+Sector accesses from both runs were recorded in trace.txt

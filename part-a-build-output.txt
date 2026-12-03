@@ -1,0 +1,1 @@
+gcc -I. -D_POSIX_C_SOURCE=200809L -std=c11 -Wall -Wextra -pedantic -g -o part-a-test part-a-test.c MiniFAT.c LibDisk/LibDisk.c

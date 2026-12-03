@@ -34,8 +34,6 @@ all: $(TARGET)
 # build rule for the target executable
 # runs if any source or header file has been modified
 $(TARGET): $(SOURCES) $(HEADERS)
-	# compile all source files into the target executable
-	# the $@ variable represents the target name (part-a-test)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -o $@ $(SOURCES)
 
 # convenience target to build if needed and immediately execute the compiled program
@@ -44,7 +42,7 @@ run: $(TARGET)
 
 # cleanup target to remove the compiled binary and generated virtual disk test files
 clean:
-	rm -f $(TARGET) part_a_first_fit.disk part_a_next_fit.disk
+	rm -f $(TARGET) part_a_api_checks.disk part_a_first_fit.disk part_a_next_fit.disk
 
 # example usage:
 # to build the project, run:
