@@ -51,3 +51,10 @@ clean:
 #   make run
 # to clean up generated files, run:
 #   make clean
+
+layout: layout.c MiniFAT.c MiniFAT.h LibDisk/LibDisk.c
+	gcc -I. -std=c11 -Wall -Wextra -g -o layout layout.c MiniFAT.c LibDisk/LibDisk.c
+
+run-layout: layout
+	./layout part_a_first_fit.disk
+	./layout part_a_next_fit.disk
