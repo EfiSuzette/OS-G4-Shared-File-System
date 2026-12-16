@@ -1,0 +1,64 @@
+./layout part_a_first_fit.disk
+==============================================================
+ MiniFAT disk layout: part_a_first_fit.disk
+==============================================================
+
+Disk regions (sector size 512 bytes, 10000 sectors)
+  Superblock   sectors     0 - 0     (1 sector)
+  FAT          sectors     1 - 78    (78 sectors, 9984 entries)
+  Root dir     sectors    79 - 82    (4 sectors, 64 entries)
+  Data         sectors    83 - 9999  (9917 clusters, 1 sector each)
+
+Superblock
+  magic          0x4D464154 (valid MiniFAT)
+  total_clusters 9917
+
+Files
+  Lbl Name                        Bytes  Clusters  Fragments  Cluster runs (sector = 83 + cluster)
+  A   f1                           1536         3          1  1-3
+  B   g1                           3584         7          2  4-8, 11-12
+  C   f3                           1024         2          1  9-10
+  D   g2                           2048         4          1  13-16
+  E   f5                           2048         4          1  17-20
+  G   f7                           2560         5          1  24-28
+  H   f8                           1024         2          1  29-30
+
+Usage: 7/64 directory entries, 27 used clusters, 1 reserved (cluster 0), 9889 free clusters
+
+Data region cluster map (. = free, * = reserved cluster 0, letters = files above)
+      0-63    |*AAABBBBBCCBBDDDDEEEE...GGGGGHH.................................|
+     64-9916   all free
+
+Consistency check: OK
+./layout part_a_next_fit.disk
+==============================================================
+ MiniFAT disk layout: part_a_next_fit.disk
+==============================================================
+
+Disk regions (sector size 512 bytes, 10000 sectors)
+  Superblock   sectors     0 - 0     (1 sector)
+  FAT          sectors     1 - 78    (78 sectors, 9984 entries)
+  Root dir     sectors    79 - 82    (4 sectors, 64 entries)
+  Data         sectors    83 - 9999  (9917 clusters, 1 sector each)
+
+Superblock
+  magic          0x4D464154 (valid MiniFAT)
+  total_clusters 9917
+
+Files
+  Lbl Name                        Bytes  Clusters  Fragments  Cluster runs (sector = 83 + cluster)
+  A   f1                           1536         3          1  1-3
+  B   g1                           3584         7          1  31-37
+  C   f3                           1024         2          1  9-10
+  D   g2                           2048         4          1  38-41
+  E   f5                           2048         4          1  17-20
+  G   f7                           2560         5          1  24-28
+  H   f8                           1024         2          1  29-30
+
+Usage: 7/64 directory entries, 27 used clusters, 1 reserved (cluster 0), 9889 free clusters
+
+Data region cluster map (. = free, * = reserved cluster 0, letters = files above)
+      0-63    |*AAA.....CC......EEEE...GGGGGHHBBBBBBBDDDD......................|
+     64-9916   all free
+
+Consistency check: OK
