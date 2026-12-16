@@ -1,3 +1,6 @@
 /part-a-test
 *.disk
 *.o
+fsserver
+fsclient
+*.txt

@@ -29,13 +29,20 @@ HEADERS = MiniFAT.h $(LIBDISK_DIR)/LibDisk.h
 
 # default target executed when 'make' is run without arguments
 # builds the main executable
-all: $(TARGET)
+all: $(TARGET) fsserver fsclient
 
 # build rule for the target executable
 # runs if any source or header file has been modified
 $(TARGET): $(SOURCES) $(HEADERS)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -o $@ $(SOURCES)
 
+# build rule for Part C file-sharing server
+fsserver: fsserver.c MiniFAT.c $(LIBDISK_DIR)/LibDisk.c $(HEADERS)
+	$(CC) $(CPPFLAGS) $(CFLAGS) -o fsserver fsserver.c MiniFAT.c $(LIBDISK_DIR)/LibDisk.c
+
+# build rule for Part C file-sharing client
+fsclient: fsclient.c
+	$(CC) $(CPPFLAGS) $(CFLAGS) -o fsclient fsclient.c
 # convenience target to build if needed and immediately execute the compiled program
 run: $(TARGET)
 	./$(TARGET)
