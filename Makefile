@@ -9,7 +9,7 @@ CC = gcc
 # compiler flags:
 # -D_POSIX_C_SOURCE=200809L: enable POSIX.1-2008 standard functions
 # -std=c11: use the C11 language standard
-# -Wall-Wextra -pedanticL enable standard, extra, and strict ISO C compiler warnings
+# -Wall-Wextra -pedantic: enable standard, extra, and strict ISO C compiler warnings
 # -g: include debugging symbols for tools like gdb
 CFLAGS = -D_POSIX_C_SOURCE=200809L -std=c11 -Wall -Wextra -pedantic -g
 
@@ -29,7 +29,7 @@ HEADERS = MiniFAT.h $(LIBDISK_DIR)/LibDisk.h
 
 # default target executed when 'make' is run without arguments
 # builds the main executable
-all: $(TARGET) fsserver fsclient
+all: $(TARGET) fsserver fsclient disksched
 
 # build rule for the target executable
 # runs if any source or header file has been modified
@@ -49,7 +49,7 @@ run: $(TARGET)
 
 # cleanup target to remove the compiled binary and generated virtual disk test files
 clean:
-	rm -f $(TARGET) part_a_api_checks.disk part_a_first_fit.disk part_a_next_fit.disk
+	rm -f $(TARGET) part_a_api_checks.disk part_a_first_fit.disk part_a_next_fit.disk disksched
 
 # example usage:
 # to build the project, run:
@@ -65,3 +65,12 @@ layout: layout.c MiniFAT.c MiniFAT.h LibDisk/LibDisk.c
 run-layout: layout
 	./layout part_a_first_fit.disk
 	./layout part_a_next_fit.disk
+
+
+# Build rule for Part B2 disk scheduling
+disksched: disksched.c
+	$(CC) $(CPPFLAGS) $(CFLAGS) -o disksched disksched.c
+
+# Run the disk scheduling simulator
+run-disksched: disksched
+	./disksched
