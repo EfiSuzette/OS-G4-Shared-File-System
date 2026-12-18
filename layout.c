@@ -1,5 +1,8 @@
 // OS Assignment: A Shared File System
 // Group: 4
+// Members: Liya Haziqah Binti Mohamad Hafiz (1002371688), Efi Suzette Dicken (1301852270),
+//          Cheryl Waston (1002268149), Raghd Mohammed Mahyoub (1002268809)
+// Date: 15/12/2026
 // Part: B1 - Disk layout program
 // File purpose: Opens a MiniFAT disk image (read-only) and prints a labelled
 //               layout of the disk: the on-disk regions, the superblock, each

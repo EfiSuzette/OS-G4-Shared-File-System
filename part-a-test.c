@@ -1,9 +1,9 @@
-/*
- * Group: 4
- * Members: Efi, Cheryl, Raghd, Liya
- * Date: 2026-12-03
- * Purpose: Run the MiniFAT workload and report file fragmentation.
- */
+// OS Assignment: A Shared File System
+// Group: 4
+// Members: Liya Haziqah Binti Mohamad Hafiz (1002371688), Efi Suzette Dicken (1301852270),
+//          Cheryl Waston (1002268149), Raghd Mohammed Mahyoub (1002268809)
+// Date: 2026-12-03
+// Purpose: Run the MiniFAT workload and report file fragmentation.
 
 #include "MiniFAT.h"
 
