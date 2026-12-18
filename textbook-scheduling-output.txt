@@ -1,0 +1,30 @@
+====================================
+     DISK SCHEDULING SIMULATOR
+====================================
+1. Textbook example
+2. MiniFAT trace file
+Enter your choice: Enter starting head position (0-199): 
+Number of requests: 8
+Starting head position: 53
+
+FCFS Scheduling
+Head path: 53 -> 98 -> 183 -> 37 -> 122 -> 14 -> 124 -> 65 -> 67
+Total head movement: 640 cylinders
+
+SSTF Scheduling
+Head path: 53 -> 65 -> 67 -> 37 -> 14 -> 98 -> 122 -> 124 -> 183
+Total head movement: 236 cylinders
+
+SCAN Scheduling
+Head path: 53 -> 37 -> 14 -> 0 (turning point) -> 65 -> 67 -> 98 -> 122 -> 124 -> 183
+Total head movement: 236 cylinders
+
+====================================
+       HEAD MOVEMENT COMPARISON
+====================================
+Algorithm    Movement (cylinders)
+------------------------------------
+FCFS         640
+SSTF         236
+SCAN         236
+====================================
